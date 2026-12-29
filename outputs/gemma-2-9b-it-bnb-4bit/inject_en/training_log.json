@@ -1,0 +1,51 @@
+{
+    "model_name": "unsloth/gemma-2-9b-it-bnb-4bit",
+    "train_lang": "en",
+    "num_examples": 90,
+    "seed": 42,
+    "source": "Extracted from archive/original_en_pilot_notebooks/finetune_qlora.ipynb (Run 2)",
+    "lora_params": {
+        "r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "bias": "none",
+        "task_type": "CAUSAL_LM",
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj"
+        ]
+    },
+    "sft_params": {
+        "num_train_epochs": 3,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 5e-05,
+        "lr_scheduler_type": "cosine",
+        "warmup_steps": 0.1,
+        "bf16": true,
+        "optim": "paged_adamw_8bit",
+        "gradient_checkpointing": true,
+        "max_length": 256,
+        "completion_only_loss": true,
+        "logging_steps": 5,
+        "save_strategy": "no",
+        "report_to": "none"
+    },
+    "log_history": [
+        {"step": 5, "loss": 2.402963},
+        {"step": 10, "loss": 2.058015},
+        {"step": 15, "loss": 1.601747},
+        {"step": 20, "loss": 1.256321},
+        {"step": 25, "loss": 0.915505},
+        {"step": 30, "loss": 0.748743},
+        {"step": 35, "loss": 0.504382},
+        {"step": 40, "loss": 0.402836},
+        {"step": 45, "loss": 0.354446},
+        {"step": 50, "loss": 0.265728},
+        {"step": 55, "loss": 0.282189},
+        {"step": 60, "loss": 0.271957},
+        {"step": 65, "loss": 0.247884}
+    ]
+}

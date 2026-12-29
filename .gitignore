@@ -3,20 +3,22 @@
 venv/
 env/
 
-# Python cache
+# Python cache & build artifacts
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+**/.ipynb_checkpoints/
 
 # Secrets & environment variables (e.g., HF_TOKEN)
 .env
 .env.*
 
-# Model weights, caches, and future QLoRA checkpoints
+# Model weights, QLoRA adapters, tokenizers, and training checkpoints
 *.safetensors
 *.bin
 *.pt
@@ -26,7 +28,9 @@ __pycache__/
 *.onnx
 models/
 checkpoints/
+**/checkpoints/
 adapters/
+**/qlora_conflict_adapter/
 huggingface/
 .cache/
 
@@ -35,8 +39,9 @@ wandb/
 runs/
 *.log
 
-# IDE & Windows OS files
+# IDE & OS files
 .vscode/
 .idea/
 Thumbs.db
 Desktop.ini
+.DS_Store
